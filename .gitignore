@@ -1,0 +1,23 @@
+# Datos personales: nunca al repositorio (los ejemplos son ficticios)
+perfil.md
+oferta.json
+oferta.txt
+cv.json
+carta.json
+guia.json
+investigacion.md
+foto.*
+postulacion/
+CV*.pdf
+CV*.docx
+!ejemplos/**
+!skills/chamba-cv/scripts/foto.py
+!skills/chamba-cv/references/foto.md
+!skills/chamba-cv/references/investigacion.md
+
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.skill
+dist/
