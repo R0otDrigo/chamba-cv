@@ -1,0 +1,117 @@
+{
+  "puesto": "Enfermera de UCI",
+  "empresa": "Clínica Ejemplo",
+  "requisitos": [
+    {
+      "texto": "Licenciatura y colegiatura habilitada",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "Enfermería",
+        "CEP"
+      ],
+      "evidencia": [
+        "edu-1",
+        "leg-1"
+      ]
+    },
+    {
+      "texto": "SERUMS concluido",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "SERUMS"
+      ],
+      "evidencia": [
+        "ser-0"
+      ]
+    },
+    {
+      "texto": "2 años en áreas críticas",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "emergencia",
+        "UCI"
+      ],
+      "evidencia": [
+        "eme-0",
+        "uci-0"
+      ]
+    },
+    {
+      "texto": "Ventilación mecánica",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "ventilación mecánica"
+      ],
+      "evidencia": [
+        "eme-2",
+        "cur-2"
+      ]
+    },
+    {
+      "texto": "ACLS vigente",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "ACLS"
+      ],
+      "evidencia": [
+        "cur-1"
+      ]
+    },
+    {
+      "texto": "Especialidad en Cuidados Intensivos",
+      "tipo": "deseable",
+      "estado": "cumple",
+      "terminos": [
+        "Cuidados Intensivos"
+      ],
+      "evidencia": [
+        "edu-2"
+      ]
+    },
+    {
+      "texto": "Terapia de reemplazo renal",
+      "tipo": "deseable",
+      "estado": "falta",
+      "terminos": [
+        "reemplazo renal",
+        "hemodiálisis"
+      ],
+      "nota": "No tiene curso ni práctica"
+    },
+    {
+      "texto": "Quechua",
+      "tipo": "deseable",
+      "estado": "cumple",
+      "terminos": [
+        "Quechua"
+      ],
+      "evidencia": [
+        "idi-1"
+      ]
+    }
+  ],
+  "palabras_clave": [
+    {
+      "termino": "shock trauma",
+      "variantes": [
+        "sala de shock"
+      ],
+      "origen": "oferta",
+      "evidencia": [
+        "eme-2"
+      ]
+    },
+    {
+      "termino": "monitoreo hemodinámico",
+      "origen": "puestos similares",
+      "evidencia": [
+        "eme-2"
+      ]
+    }
+  ]
+}

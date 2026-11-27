@@ -1,0 +1,35 @@
+{
+  "lugar_fecha": "Lima, 5 de enero de 2027",
+  "destinatario": [
+    "Equipo de Selección",
+    "Tostadora Ejemplo Valle"
+  ],
+  "asunto": "Postulación a Analista de Marketing Digital",
+  "saludo": "Hola, equipo:",
+  "parrafos": [
+    {
+      "texto": "Vi que buscan a alguien para sus campañas y para que los suscriptores vuelvan a comprar. En la tienda de calzado donde trabajo hago justo esas dos cosas."
+    },
+    {
+      "texto": "Cuando entré, cada compra nos costaba S/ 38 en anuncios. Empecé a leer lo que los clientes escribían en el chat y a probar esas frases en los anuncios, dos pruebas por semana. En cinco meses bajamos a S/ 21.",
+      "evidencia": [
+        "cal-2",
+        "cal-3",
+        "cal-6"
+      ]
+    },
+    {
+      "texto": "Con los correos pasó algo parecido: rearmé la bienvenida, el carrito abandonado y la recompra en HubSpot, y la apertura subió de 18 % a 31 %. En una suscripción de café, el correo de recompra es donde primero me gustaría meter mano.",
+      "evidencia": [
+        "cal-4"
+      ]
+    },
+    {
+      "texto": "No he trabajado SEO. Conozco los conceptos y puedo aprenderlo con ustedes, pero prefiero decirlo desde ahora."
+    },
+    {
+      "texto": "Adjunto mi CV y el enlace a mi portafolio. Puedo conversar cualquier día de esta semana."
+    }
+  ],
+  "despedida": "Saludos,"
+}

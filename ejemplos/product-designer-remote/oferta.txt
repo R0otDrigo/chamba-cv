@@ -1,0 +1,14 @@
+PRODUCT DESIGNER (remote, Americas time zones) - Example Health Co.
+
+Must have:
+- 3+ years designing digital products
+- Strong Figma skills, including component libraries
+- Experience running usability tests
+- Professional working English
+
+Nice to have:
+- Accessibility knowledge
+- React
+- Spanish
+
+You'll own the patient sign-up flow end to end.

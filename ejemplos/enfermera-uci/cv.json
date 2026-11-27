@@ -1,0 +1,172 @@
+{
+  "idioma": "es",
+  "plantilla": "retrato",
+  "paginas_max": 1,
+  "puesto_objetivo": "Enfermera UCI",
+  "datos": {
+    "nombre": "Rosa Mamani Ccopa",
+    "titular": "Licenciada en Enfermería, especialista en Cuidados Intensivos",
+    "email": "rosa.mamani@example.com",
+    "telefono": "+51 900 000 002",
+    "ubicacion": "Juliaca, Perú",
+    "extra": [
+      "CEP 000000, habilitada"
+    ],
+    "foto": "foto.jpg"
+  },
+  "resumen": {
+    "titulo": "Perfil",
+    "texto": "Enfermera de emergencia desde 2021, con especialidad en Cuidados Intensivos terminada en 2024. En sala de shock manejo pacientes ventilados hasta que hay cama en UCI, y hice mi rotación en una UCI con pacientes ventilados. Quiero dedicarme a UCI a tiempo completo.",
+    "evidencia": [
+      "eme-0",
+      "edu-2",
+      "eme-2",
+      "uci-0",
+      "uci-1"
+    ]
+  },
+  "secciones": [
+    {
+      "titulo": "Experiencia",
+      "tipo": "entradas",
+      "items": [
+        {
+          "cargo": "Enfermera asistencial de emergencia",
+          "lugar": "Hospital Ejemplo San Martín",
+          "ubicacion": "Juliaca",
+          "inicio": "abr. 2021",
+          "fin": "actualidad",
+          "evidencia": [
+            "eme-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Atiendo entre 18 y 22 pacientes por turno de 12 horas: triaje, vías periféricas, aspiración de secreciones y apoyo en intubación.",
+              "evidencia": [
+                "eme-1"
+              ]
+            },
+            {
+              "texto": "En sala de shock manejo ventilador mecánico y monitoreo hemodinámico hasta el pase a UCI.",
+              "evidencia": [
+                "eme-2"
+              ]
+            },
+            {
+              "texto": "Elaboré con dos colegas la lista de verificación del coche de paro, que se revisa en cada cambio de turno desde 2023.",
+              "evidencia": [
+                "eme-3"
+              ]
+            },
+            {
+              "texto": "Acompaño a las internas nuevas en su primer mes; van 11.",
+              "evidencia": [
+                "eme-4"
+              ]
+            }
+          ]
+        },
+        {
+          "cargo": "Rotación de especialidad en UCI",
+          "lugar": "Hospital Ejemplo Regional",
+          "ubicacion": "Puno",
+          "inicio": "mar. 2024",
+          "fin": "ago. 2024",
+          "evidencia": [
+            "uci-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Tuve a cargo 2 pacientes ventilados por turno, con control de sedación y prevención de lesiones por presión.",
+              "evidencia": [
+                "uci-1"
+              ]
+            }
+          ]
+        },
+        {
+          "cargo": "Enfermera SERUMS",
+          "lugar": "Puesto de Salud Ejemplo Los Andes",
+          "ubicacion": "Lampa",
+          "inicio": "may. 2020",
+          "fin": "abr. 2021",
+          "evidencia": [
+            "ser-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Llevé el esquema de vacunación de 4 comunidades y las visitas a adultos mayores.",
+              "evidencia": [
+                "ser-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Formación",
+      "tipo": "entradas",
+      "items": [
+        {
+          "cargo": "Segunda especialidad en Cuidados Intensivos",
+          "lugar": "Universidad Ejemplo del Altiplano",
+          "inicio": "2023",
+          "fin": "2024",
+          "evidencia": [
+            "edu-2"
+          ]
+        },
+        {
+          "cargo": "Licenciada en Enfermería",
+          "lugar": "Universidad Ejemplo del Altiplano",
+          "ubicacion": "Puno",
+          "inicio": "2014",
+          "fin": "2019",
+          "evidencia": [
+            "edu-1"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Cursos y certificaciones",
+      "tipo": "lista",
+      "items": [
+        {
+          "texto": "ACLS, Centro Ejemplo de Emergencias (vigente hasta 2027)",
+          "fecha": "2025",
+          "evidencia": [
+            "cur-1"
+          ]
+        },
+        {
+          "texto": "Ventilación mecánica para enfermería, Sociedad Ejemplo de Cuidados Críticos (80 horas)",
+          "fecha": "2024",
+          "evidencia": [
+            "cur-2"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Idiomas y sistemas",
+      "tipo": "grupos",
+      "items": [
+        {
+          "etiqueta": "Idiomas",
+          "valores": [
+            "Español (nativo)",
+            "Quechua (converso con pacientes)"
+          ]
+        },
+        {
+          "etiqueta": "Sistemas",
+          "valores": [
+            "Historia clínica electrónica"
+          ]
+        }
+      ]
+    }
+  ]
+}

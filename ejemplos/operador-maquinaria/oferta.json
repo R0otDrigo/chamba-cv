@@ -1,0 +1,83 @@
+{
+  "puesto": "Operador de Excavadora",
+  "empresa": "Contratista Ejemplo Minera",
+  "requisitos": [
+    {
+      "texto": "Secundaria completa",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "Secundaria completa"
+      ],
+      "evidencia": [
+        "edu-1"
+      ]
+    },
+    {
+      "texto": "5 años en excavadora",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "excavadora"
+      ],
+      "evidencia": [
+        "vial-0",
+        "vial-1"
+      ]
+    },
+    {
+      "texto": "Licencia A-IIIc",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "A-IIIc"
+      ],
+      "evidencia": [
+        "lic-1"
+      ]
+    },
+    {
+      "texto": "Certificado de operador",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "Certificado de operador"
+      ],
+      "evidencia": [
+        "lic-2"
+      ]
+    },
+    {
+      "texto": "Régimen 14x7",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "14x7"
+      ],
+      "evidencia": [
+        "dis-1",
+        "min-1"
+      ]
+    },
+    {
+      "texto": "Experiencia en altura",
+      "tipo": "deseable",
+      "estado": "cumple",
+      "terminos": [
+        "altura"
+      ],
+      "evidencia": [
+        "min-1"
+      ]
+    },
+    {
+      "texto": "Cargador frontal",
+      "tipo": "deseable",
+      "estado": "falta",
+      "terminos": [
+        "cargador frontal"
+      ],
+      "nota": "Solo lo movió en patio. Que lo diga así si preguntan"
+    }
+  ]
+}

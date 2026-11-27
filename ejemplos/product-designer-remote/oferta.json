@@ -1,0 +1,84 @@
+{
+  "puesto": "Product Designer",
+  "empresa": "Example Health Co.",
+  "requisitos": [
+    {
+      "texto": "3+ years designing digital products",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "Product Designer"
+      ],
+      "evidencia": [
+        "pago-0",
+        "est-0"
+      ]
+    },
+    {
+      "texto": "Figma and component libraries",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "Figma",
+        "component library"
+      ],
+      "evidencia": [
+        "pago-3"
+      ]
+    },
+    {
+      "texto": "Running usability tests",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "usability tests",
+        "usability testing"
+      ],
+      "evidencia": [
+        "pago-1"
+      ]
+    },
+    {
+      "texto": "Professional working English",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "English"
+      ],
+      "evidencia": [
+        "idi-1"
+      ]
+    },
+    {
+      "texto": "Accessibility",
+      "tipo": "deseable",
+      "estado": "cumple",
+      "terminos": [
+        "accessibility"
+      ],
+      "evidencia": [
+        "pago-4"
+      ]
+    },
+    {
+      "texto": "React",
+      "tipo": "deseable",
+      "estado": "falta",
+      "terminos": [
+        "React"
+      ],
+      "nota": "Only basic HTML and CSS"
+    },
+    {
+      "texto": "Spanish",
+      "tipo": "deseable",
+      "estado": "cumple",
+      "terminos": [
+        "Spanish"
+      ],
+      "evidencia": [
+        "idi-1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+ANALISTA DE DATOS JUNIOR - Distribuidora Ejemplo (Arequipa, híbrido)
+
+Buscamos una persona para el área comercial.
+
+Indispensable:
+- Egresado o bachiller de Estadística, Ingeniería o afines
+- SQL (consultas con joins)
+- Power BI para armar tableros
+- Excel avanzado
+
+Deseable:
+- Python para automatizar reportes
+- Tableau
+- Inglés para lectura
+
+Funciones: reportes semanales de ventas, tableros para las jefaturas, limpieza de datos.

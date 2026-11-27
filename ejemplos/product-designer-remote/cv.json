@@ -1,0 +1,158 @@
+{
+  "idioma": "en",
+  "plantilla": "suizo",
+  "papel": "carta",
+  "paginas_max": 1,
+  "puesto_objetivo": "Product Designer",
+  "datos": {
+    "nombre": "Diego Salas",
+    "titular": "Product Designer",
+    "email": "diego.salas@example.com",
+    "telefono": "+51 900 000 003",
+    "ubicacion": "Lima, Peru (UTC-5)",
+    "enlaces": [
+      {
+        "texto": "Portfolio: example.com/diego",
+        "url": "https://example.com/diego"
+      }
+    ]
+  },
+  "resumen": {
+    "titulo": "Summary",
+    "texto": "Product designer working on sign-up flows for people who don't trust forms. At a payments company I cut merchant registration from 9 screens to 4, and completion went from 41% to 63%. I work daily in English with a team in Canada.",
+    "evidencia": [
+      "pago-0",
+      "pago-1",
+      "pago-2",
+      "idi-1"
+    ]
+  },
+  "secciones": [
+    {
+      "titulo": "Experience",
+      "tipo": "entradas",
+      "items": [
+        {
+          "cargo": "Product Designer",
+          "lugar": "Kuska Pagos",
+          "ubicacion": "Lima",
+          "inicio": "Feb 2023",
+          "fin": "Present",
+          "evidencia": [
+            "pago-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Redesigned merchant sign-up, from 9 screens to 4, after usability tests with 14 corner-shop owners. Completion rose from 41% to 63%.",
+              "evidencia": [
+                "pago-1",
+                "pago-2"
+              ]
+            },
+            {
+              "texto": "Built the Figma component library that 3 teams now design with.",
+              "evidencia": [
+                "pago-3"
+              ]
+            },
+            {
+              "texto": "Review every release with the developers and write the accessibility notes: contrast, focus order, screen reader labels.",
+              "evidencia": [
+                "pago-4"
+              ]
+            }
+          ]
+        },
+        {
+          "cargo": "UI Designer",
+          "lugar": "Estudio Molle",
+          "ubicacion": "Lima",
+          "inicio": "Jan 2020",
+          "fin": "Jan 2023",
+          "evidencia": [
+            "est-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Designed 11 websites and 2 apps for tourism and education clients.",
+              "evidencia": [
+                "est-1"
+              ]
+            },
+            {
+              "texto": "Interviewed clients and their users before drawing anything; the studio kept using my question guide.",
+              "evidencia": [
+                "est-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Volunteering",
+      "tipo": "entradas",
+      "items": [
+        {
+          "cargo": "Signage and print catalogue redesign",
+          "lugar": "Biblioteca Ejemplo del Barrio",
+          "ubicacion": "Lima",
+          "fin": "2022",
+          "evidencia": [
+            "vol-0"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Skills",
+      "tipo": "grupos",
+      "items": [
+        {
+          "etiqueta": "Design",
+          "valores": [
+            "Figma",
+            "Illustrator"
+          ]
+        },
+        {
+          "etiqueta": "Research",
+          "valores": [
+            "Usability testing (Maze and in person)",
+            "User interviews"
+          ]
+        },
+        {
+          "etiqueta": "Code",
+          "valores": [
+            "HTML",
+            "CSS (basic)"
+          ]
+        },
+        {
+          "etiqueta": "Languages",
+          "valores": [
+            "Spanish (native)",
+            "English (professional)"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Education",
+      "tipo": "entradas",
+      "items": [
+        {
+          "cargo": "Graphic Design diploma",
+          "lugar": "Instituto Ejemplo de Diseño",
+          "ubicacion": "Lima",
+          "inicio": "2016",
+          "fin": "2019",
+          "evidencia": [
+            "edu-1"
+          ]
+        }
+      ]
+    }
+  ]
+}

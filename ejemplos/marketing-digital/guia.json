@@ -1,0 +1,77 @@
+{
+  "veredicto": "Postula. Cumples los cuatro requisitos indispensables y dos de los tres deseables. Te falta SEO, que es deseable. Tu carta más fuerte es la recompra por correo, porque su negocio es una suscripción.",
+  "huecos": [
+    {
+      "falta": "SEO",
+      "responder": "No lo he trabajado. Lo más cercano es que escribo las páginas de producto y las pruebo dos veces por semana. ¿Qué parte del SEO les corre más prisa? Así sé por dónde empezar a aprender."
+    },
+    {
+      "falta": "Klaviyo",
+      "responder": "Uso HubSpot a diario para bienvenida, carrito abandonado y recompra. No he usado Klaviyo."
+    }
+  ],
+  "preguntas": [
+    {
+      "pregunta": "¿Cómo bajaste el costo por compra?",
+      "ideas": [
+        "De dónde partiste: S/ 38 por compra.",
+        "Qué cambiaste: frases sacadas del chat de clientes y dos pruebas A/B por semana.",
+        "Qué pasó: S/ 21 en cinco meses. Ten a mano el reporte."
+      ],
+      "evidencia": [
+        "cal-2",
+        "cal-3",
+        "cal-6"
+      ]
+    },
+    {
+      "pregunta": "¿Qué harías en tus primeras semanas aquí?",
+      "ideas": [
+        "Pedir los datos de recompra de la suscripción antes de tocar nada.",
+        "Revisar los correos automáticos que ya tienen.",
+        "Elegir una sola prueba y acordar cómo la van a medir."
+      ]
+    },
+    {
+      "pregunta": "Cuéntame una campaña que no fuera de descuento.",
+      "ideas": [
+        "Vuelta al cole: reparar en vez de rebajar.",
+        "900 pares en tres semanas."
+      ],
+      "evidencia": [
+        "vue-0",
+        "vue-1"
+      ]
+    },
+    {
+      "pregunta": "¿Has tenido gente a cargo?",
+      "ideas": [
+        "No. Has coordinado con diseño, video y gerencia. Dilo así."
+      ],
+      "evidencia": [
+        "rui-1",
+        "cal-5"
+      ]
+    }
+  ],
+  "para_ellos": [
+    "¿En qué mes suelen cancelar los suscriptores?",
+    "¿Quién aprueba los anuncios y cuánto demora?",
+    "¿Qué número van a mirar para saber que esta contratación salió bien?"
+  ],
+  "empresa": [
+    {
+      "dato": "Venden café en línea con suscripción mensual (empresa ficticia).",
+      "fuente": "https://example.com/nosotros"
+    }
+  ],
+  "mensaje": {
+    "asunto": "Analista de Marketing Digital, Valentina Salas",
+    "cuerpo": "Hola:\n\nLes escribo por el puesto de Analista de Marketing Digital. Hoy manejo Meta Ads y Google Ads en una tienda en línea de calzado, donde bajamos el costo por compra de S/ 38 a S/ 21.\n\nAdjunto mi CV con foto y la carta. Mi portafolio: example.com/valentina\n\nGracias,\nValentina Salas\n+51 900 000 005"
+  },
+  "antes_de_enviar": [
+    "La oferta pide CV con foto: manda la versión de color. Si te toca llenar un formulario, sube la versión para portales.",
+    "Abre el enlace de tu portafolio desde otro celular.",
+    "Revisa que el correo de recompra esté en el portafolio, sin datos de clientes."
+  ]
+}

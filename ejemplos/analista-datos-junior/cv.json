@@ -1,0 +1,188 @@
+{
+  "idioma": "es",
+  "plantilla": "harvard",
+  "paginas_max": 1,
+  "puesto_objetivo": "Analista de Datos Junior",
+  "datos": {
+    "nombre": "Camila Huanca Rosas",
+    "titular": "Analista de datos junior | SQL, Power BI, Python",
+    "email": "camila.huanca@example.com",
+    "telefono": "+51 900 000 001",
+    "ubicacion": "Arequipa, Perú",
+    "enlaces": [
+      {
+        "texto": "github.com/ejemplo-camila",
+        "url": "https://example.com/camila"
+      }
+    ]
+  },
+  "secciones": [
+    {
+      "titulo": "Formación",
+      "tipo": "entradas",
+      "items": [
+        {
+          "cargo": "Estadística, egresada",
+          "lugar": "Universidad Ejemplo del Sur",
+          "ubicacion": "Arequipa",
+          "inicio": "2021",
+          "fin": "2025",
+          "evidencia": [
+            "edu-1",
+            "edu-2"
+          ],
+          "puntos": [
+            {
+              "texto": "Quinto superior en los dos últimos ciclos.",
+              "evidencia": [
+                "edu-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Experiencia",
+      "tipo": "entradas",
+      "items": [
+        {
+          "cargo": "Practicante de datos",
+          "lugar": "Mercados Sillar",
+          "ubicacion": "Arequipa",
+          "inicio": "ene. 2025",
+          "fin": "ago. 2025",
+          "evidencia": [
+            "mer-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Automaticé en Python (pandas) el reporte semanal de ventas: une y limpia los Excel de 6 tiendas. Pasó de ocupar toda la mañana del lunes a 20 minutos.",
+              "evidencia": [
+                "mer-1",
+                "mer-2"
+              ]
+            },
+            {
+              "texto": "Armé en Power BI el tablero de quiebres de stock que las jefas de tienda abren cada mañana antes de hacer su pedido.",
+              "evidencia": [
+                "mer-3"
+              ]
+            },
+            {
+              "texto": "Escribí las consultas SQL sobre PostgreSQL que alimentan ambos, con joins y funciones de ventana.",
+              "evidencia": [
+                "mer-4"
+              ]
+            }
+          ]
+        },
+        {
+          "cargo": "Ayudante de cátedra, Estadística Descriptiva",
+          "lugar": "Universidad Ejemplo del Sur",
+          "ubicacion": "Arequipa",
+          "inicio": "mar. 2024",
+          "fin": "dic. 2024",
+          "evidencia": [
+            "ayu-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Dicté 2 prácticas semanales en R a grupos de unos 25 alumnos.",
+              "evidencia": [
+                "ayu-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Proyectos",
+      "tipo": "entradas",
+      "items": [
+        {
+          "cargo": "Agua Clara",
+          "lugar": "Proyecto personal",
+          "fin": "2025",
+          "enlace": "https://example.com/agua-clara",
+          "evidencia": [
+            "agua-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Tablero público con 4 años de mediciones de calidad de agua de Arequipa, hecho con datos abiertos.",
+              "evidencia": [
+                "agua-0",
+                "agua-1"
+              ]
+            },
+            {
+              "texto": "Encontré 312 registros duplicados y dejé documentado cómo los traté.",
+              "evidencia": [
+                "agua-1"
+              ]
+            }
+          ]
+        },
+        {
+          "cargo": "Encuesta de transporte",
+          "lugar": "Proyecto de curso, equipo de 4",
+          "fin": "2024",
+          "evidencia": [
+            "enc-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Diseñé la muestra (380 encuestas en 5 paraderos) y ajusté la regresión logística en R.",
+              "evidencia": [
+                "enc-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Habilidades",
+      "tipo": "grupos",
+      "items": [
+        {
+          "etiqueta": "Análisis",
+          "valores": [
+            "SQL",
+            "Python (pandas, matplotlib)",
+            "R"
+          ]
+        },
+        {
+          "etiqueta": "Reportes",
+          "valores": [
+            "Power BI",
+            "Excel (Power Query)"
+          ]
+        },
+        {
+          "etiqueta": "Otros",
+          "valores": [
+            "Git",
+            "Inglés (leo documentación, conversación básica)"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Cursos",
+      "tipo": "lista",
+      "items": [
+        {
+          "texto": "Análisis de datos con Python, Instituto Ejemplo (60 horas)",
+          "fecha": "2024",
+          "evidencia": [
+            "cur-1"
+          ]
+        }
+      ]
+    }
+  ]
+}

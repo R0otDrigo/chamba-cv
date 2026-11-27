@@ -1,0 +1,111 @@
+{
+  "puesto": "Analista de Datos Junior",
+  "empresa": "Distribuidora Ejemplo",
+  "requisitos": [
+    {
+      "texto": "Egresado de Estadística o afines",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "Estadística"
+      ],
+      "evidencia": [
+        "edu-1"
+      ]
+    },
+    {
+      "texto": "SQL con joins",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "SQL"
+      ],
+      "evidencia": [
+        "mer-4"
+      ]
+    },
+    {
+      "texto": "Power BI",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "Power BI"
+      ],
+      "evidencia": [
+        "mer-3"
+      ]
+    },
+    {
+      "texto": "Excel avanzado",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "Excel"
+      ],
+      "evidencia": [
+        "her-1"
+      ]
+    },
+    {
+      "texto": "Python para automatizar reportes",
+      "tipo": "deseable",
+      "estado": "cumple",
+      "terminos": [
+        "Python"
+      ],
+      "evidencia": [
+        "mer-1"
+      ]
+    },
+    {
+      "texto": "Tableau",
+      "tipo": "deseable",
+      "estado": "falta",
+      "terminos": [
+        "Tableau"
+      ],
+      "nota": "Nunca lo usó. Puede hablar de Power BI y decir que no conoce Tableau"
+    },
+    {
+      "texto": "Inglés para lectura",
+      "tipo": "deseable",
+      "estado": "cumple",
+      "terminos": [
+        "Inglés"
+      ],
+      "evidencia": [
+        "idi-1"
+      ]
+    }
+  ],
+  "palabras_clave": [
+    {
+      "termino": "reportes",
+      "variantes": [
+        "reporte"
+      ],
+      "origen": "oferta",
+      "evidencia": [
+        "mer-1",
+        "mer-2"
+      ]
+    },
+    {
+      "termino": "tableros",
+      "variantes": [
+        "tablero"
+      ],
+      "origen": "oferta",
+      "evidencia": [
+        "mer-3"
+      ]
+    },
+    {
+      "termino": "ventas",
+      "origen": "oferta",
+      "evidencia": [
+        "mer-1"
+      ]
+    }
+  ]
+}

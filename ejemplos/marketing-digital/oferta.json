@@ -1,0 +1,117 @@
+{
+  "puesto": "Analista de Marketing Digital",
+  "empresa": "Tostadora Ejemplo Valle",
+  "requisitos": [
+    {
+      "texto": "2 años en marketing digital para comercio electrónico",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "comercio electrónico",
+        "marketing digital"
+      ],
+      "evidencia": [
+        "cal-0",
+        "rui-0"
+      ]
+    },
+    {
+      "texto": "Presupuesto en medios pagados",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "medios pagados",
+        "Meta Ads",
+        "Google Ads"
+      ],
+      "evidencia": [
+        "cal-1"
+      ]
+    },
+    {
+      "texto": "Google Analytics 4",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "Google Analytics 4"
+      ],
+      "evidencia": [
+        "cal-5"
+      ]
+    },
+    {
+      "texto": "Herramienta de CRM",
+      "tipo": "excluyente",
+      "estado": "cumple",
+      "terminos": [
+        "CRM",
+        "HubSpot"
+      ],
+      "evidencia": [
+        "cal-4"
+      ]
+    },
+    {
+      "texto": "Pruebas A/B",
+      "tipo": "deseable",
+      "estado": "cumple",
+      "terminos": [
+        "Pruebas A/B"
+      ],
+      "evidencia": [
+        "cal-3"
+      ]
+    },
+    {
+      "texto": "SEO",
+      "tipo": "deseable",
+      "estado": "falta",
+      "terminos": [
+        "SEO"
+      ],
+      "nota": "Conoce los conceptos, no lo ha trabajado"
+    },
+    {
+      "texto": "Inglés intermedio",
+      "tipo": "deseable",
+      "estado": "cumple",
+      "terminos": [
+        "Inglés"
+      ],
+      "evidencia": [
+        "idi-1"
+      ]
+    }
+  ],
+  "palabras_clave": [
+    {
+      "termino": "recompra",
+      "origen": "oferta",
+      "evidencia": [
+        "cal-4"
+      ]
+    },
+    {
+      "termino": "campañas",
+      "origen": "oferta",
+      "evidencia": [
+        "cal-1",
+        "vue-0"
+      ]
+    },
+    {
+      "termino": "costo por compra",
+      "variantes": [
+        "CPA"
+      ],
+      "origen": "puestos similares",
+      "evidencia": [
+        "cal-2"
+      ]
+    },
+    {
+      "termino": "Klaviyo",
+      "origen": "oferta"
+    }
+  ]
+}

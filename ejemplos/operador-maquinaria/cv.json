@@ -1,0 +1,161 @@
+{
+  "idioma": "es",
+  "plantilla": "moderno",
+  "paginas_max": 1,
+  "puesto_objetivo": "Operador de Excavadora",
+  "datos": {
+    "nombre": "Julio Condori Apaza",
+    "titular": "Operador de excavadora, licencia A-IIIc",
+    "email": "julio.condori@example.com",
+    "telefono": "+51 900 000 004",
+    "ubicacion": "Moquegua, Perú",
+    "extra": [
+      "Disponible para régimen 14x7"
+    ],
+    "foto": "foto.jpg"
+  },
+  "resumen": {
+    "titulo": "Perfil",
+    "texto": "Operador de excavadora desde 2019 en obras de carretera, sin accidentes y con constancia. Antes manejé volquete en acarreo a 4100 metros de altura. Conozco la máquina por dentro: empecé en un taller mecánico.",
+    "evidencia": [
+      "vial-0",
+      "vial-1",
+      "vial-3",
+      "min-1",
+      "ayu-0"
+    ]
+  },
+  "secciones": [
+    {
+      "titulo": "Licencias y certificados",
+      "tipo": "lista",
+      "items": [
+        {
+          "texto": "Licencia de conducir A-IIIc",
+          "fecha": "vigente hasta 2028",
+          "evidencia": [
+            "lic-1"
+          ]
+        },
+        {
+          "texto": "Certificado de operador de excavadora, Centro Ejemplo de Maquinaria (40 horas)",
+          "fecha": "2025",
+          "evidencia": [
+            "lic-2"
+          ]
+        },
+        {
+          "texto": "Trabajo en altura, Seguridad Ejemplo (8 horas)",
+          "fecha": "2025",
+          "evidencia": [
+            "lic-3"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Experiencia",
+      "tipo": "entradas",
+      "items": [
+        {
+          "cargo": "Operador de excavadora",
+          "lugar": "Constructora Ejemplo Vial",
+          "ubicacion": "Moquegua",
+          "inicio": "jun. 2019",
+          "fin": "oct. 2025",
+          "evidencia": [
+            "vial-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Operé excavadora Caterpillar 336 en corte de talud y zanjas para 23 km de carretera.",
+              "evidencia": [
+                "vial-1"
+              ]
+            },
+            {
+              "texto": "Seis años sin accidentes, con constancia de la empresa.",
+              "evidencia": [
+                "vial-3"
+              ]
+            },
+            {
+              "texto": "Hice el check list y engrase antes de cada turno y reporté las fallas al mecánico.",
+              "evidencia": [
+                "vial-2"
+              ]
+            },
+            {
+              "texto": "Enseñé a 3 ayudantes que hoy operan solos.",
+              "evidencia": [
+                "vial-4"
+              ]
+            }
+          ]
+        },
+        {
+          "cargo": "Conductor de volquete",
+          "lugar": "Transportes Ejemplo Sur",
+          "ubicacion": "Ilo",
+          "inicio": "mar. 2013",
+          "fin": "may. 2019",
+          "evidencia": [
+            "min-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Manejé volquete Volvo FMX de 15 m³ en acarreo a planta, en turnos 14x7 a 4100 metros de altura.",
+              "evidencia": [
+                "min-1"
+              ]
+            }
+          ]
+        },
+        {
+          "cargo": "Ayudante de mecánica",
+          "lugar": "Taller Ejemplo Los Hermanos",
+          "ubicacion": "Moquegua",
+          "inicio": "2008",
+          "fin": "2013",
+          "evidencia": [
+            "ayu-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Cambié filtros, mangueras y dientes de cucharón.",
+              "evidencia": [
+                "ayu-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Equipos",
+      "tipo": "grupos",
+      "items": [
+        {
+          "valores": [
+            "Excavadora",
+            "Volquete",
+            "Retroexcavadora"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Formación",
+      "tipo": "lista",
+      "items": [
+        {
+          "texto": "Secundaria completa, Moquegua",
+          "fecha": "2006",
+          "evidencia": [
+            "edu-1"
+          ]
+        }
+      ]
+    }
+  ]
+}

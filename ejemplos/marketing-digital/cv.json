@@ -1,0 +1,225 @@
+{
+  "idioma": "es",
+  "plantilla": "marketing",
+  "paginas_max": 1,
+  "puesto_objetivo": "Analista de Marketing Digital",
+  "datos": {
+    "nombre": "Valentina Salas",
+    "titular": "Analista de marketing digital, medios pagados y CRM",
+    "email": "valentina.salas@example.com",
+    "telefono": "+51 900 000 005",
+    "ubicacion": "Lima, Perú",
+    "enlaces": [
+      {
+        "texto": "Portafolio: example.com/valentina",
+        "url": "https://example.com/valentina"
+      }
+    ],
+    "foto": "foto.jpg"
+  },
+  "resumen": {
+    "titulo": "Perfil",
+    "texto": "Manejo campañas de Meta Ads y Google Ads para comercio electrónico, desde el presupuesto hasta el reporte. En una tienda de calzado bajé el costo por compra de S/ 38 a S/ 21 en cinco meses. Me ordeno con pruebas A/B y con lo que escriben los clientes en el chat.",
+    "evidencia": [
+      "cal-0",
+      "cal-1",
+      "cal-2",
+      "cal-3",
+      "cal-6"
+    ]
+  },
+  "cifras": [
+    {
+      "numero": "S/ 21",
+      "texto": "costo por compra, antes S/ 38",
+      "evidencia": [
+        "cal-2"
+      ]
+    },
+    {
+      "numero": "S/ 24 000",
+      "texto": "de inversión mensual a mi cargo",
+      "evidencia": [
+        "cal-1"
+      ]
+    },
+    {
+      "numero": "31 %",
+      "texto": "de apertura en correos, antes 18 %",
+      "evidencia": [
+        "cal-4"
+      ]
+    }
+  ],
+  "secciones": [
+    {
+      "titulo": "Experiencia",
+      "tipo": "entradas",
+      "items": [
+        {
+          "cargo": "Analista de medios digitales",
+          "lugar": "Calzados Ejemplo Andes",
+          "ubicacion": "Lima",
+          "inicio": "feb. 2024",
+          "fin": "actualidad",
+          "evidencia": [
+            "cal-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Manejo S/ 24 000 al mes en Meta Ads y Google Ads. El costo por compra bajó de S/ 38 a S/ 21 entre marzo y agosto de 2024.",
+              "evidencia": [
+                "cal-1",
+                "cal-2"
+              ]
+            },
+            {
+              "texto": "Rearmé los correos automáticos en HubSpot (bienvenida, carrito abandonado y recompra). La apertura pasó de 18 % a 31 %.",
+              "evidencia": [
+                "cal-4"
+              ]
+            },
+            {
+              "texto": "Hago dos pruebas A/B por semana en anuncios y páginas de producto, y llevo el registro que usa todo el equipo.",
+              "evidencia": [
+                "cal-3"
+              ]
+            },
+            {
+              "texto": "Preparo el reporte semanal en Looker Studio para gerencia, con datos de Google Analytics 4.",
+              "evidencia": [
+                "cal-5"
+              ]
+            }
+          ]
+        },
+        {
+          "cargo": "Community manager",
+          "lugar": "Agencia Ejemplo Ruido",
+          "ubicacion": "Lima",
+          "inicio": "mar. 2022",
+          "fin": "ene. 2024",
+          "evidencia": [
+            "rui-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Llevé las redes de 5 marcas de comida y belleza: calendario, textos, coordinación con diseño y respuesta a clientes.",
+              "evidencia": [
+                "rui-1"
+              ]
+            },
+            {
+              "texto": "Produje con el equipo de video una serie de recetas en TikTok que llegó a 1.2 millones de vistas.",
+              "evidencia": [
+                "rui-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Campañas",
+      "tipo": "entradas",
+      "items": [
+        {
+          "cargo": "Vuelta al cole con lo que ya tienes",
+          "lugar": "Calzados Ejemplo Andes",
+          "fin": "2025",
+          "enlace": "https://example.com/campana",
+          "evidencia": [
+            "vue-0"
+          ],
+          "puntos": [
+            {
+              "texto": "Propuse reparar zapatillas en vez de descontar. Vendimos 900 pares en tres semanas sin rebajar precios.",
+              "evidencia": [
+                "vue-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Formación",
+      "tipo": "entradas",
+      "items": [
+        {
+          "cargo": "Bachiller en Comunicación y Publicidad",
+          "lugar": "Universidad Ejemplo de Lima",
+          "inicio": "2017",
+          "fin": "2021",
+          "evidencia": [
+            "edu-1"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Habilidades",
+      "tipo": "grupos",
+      "items": [
+        {
+          "etiqueta": "Medios pagados",
+          "valores": [
+            "Meta Ads",
+            "Google Ads",
+            "TikTok Ads"
+          ]
+        },
+        {
+          "etiqueta": "Análisis",
+          "valores": [
+            "Google Analytics 4",
+            "Looker Studio",
+            "Excel"
+          ]
+        },
+        {
+          "etiqueta": "CRM y correo",
+          "valores": [
+            "HubSpot",
+            "Pruebas A/B"
+          ]
+        },
+        {
+          "etiqueta": "Contenido",
+          "valores": [
+            "Canva",
+            "CapCut",
+            "Redacción"
+          ]
+        },
+        {
+          "etiqueta": "Idiomas",
+          "valores": [
+            "Español",
+            "Inglés (reuniones)"
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "Certificados",
+      "tipo": "lista",
+      "items": [
+        {
+          "texto": "Google Ads Búsqueda, Google Skillshop",
+          "fecha": "2025",
+          "evidencia": [
+            "cer-1"
+          ]
+        },
+        {
+          "texto": "Marketing por correo, HubSpot Academy",
+          "fecha": "2024",
+          "evidencia": [
+            "cer-2"
+          ]
+        }
+      ]
+    }
+  ]
+}
