@@ -1,0 +1,23 @@
+{
+  "name": "chamba-cv",
+  "version": "2.0.0",
+  "description": "Pega la oferta y sale tu CV: 12 formatos, foto, palabras clave, carta y guía de entrevista, en PDF y Word.",
+  "author": {
+    "name": "Rodrigo Estefanero Palma",
+    "url": "https://github.com/R0otDrigo"
+  },
+  "homepage": "https://github.com/R0otDrigo/chamba-cv",
+  "repository": "https://github.com/R0otDrigo/chamba-cv",
+  "license": "MIT",
+  "keywords": [
+    "cv",
+    "resume",
+    "curriculum",
+    "hoja-de-vida",
+    "empleo",
+    "job-search",
+    "cover-letter",
+    "harvard-resume",
+    "ats"
+  ]
+}

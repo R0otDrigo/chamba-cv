@@ -1,0 +1,16 @@
+# Al subir una etiqueta v1.2.3 crea el Release con chamba-cv.skill listo para la app de Claude.
+name: publicar
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd skills && zip -r ../chamba-cv.skill chamba-cv -x '*/__pycache__/*'
+      - run: gh release create "$GITHUB_REF_NAME" chamba-cv.skill --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
