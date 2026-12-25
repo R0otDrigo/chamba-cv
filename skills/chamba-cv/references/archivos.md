@@ -138,14 +138,14 @@ Anota el nivel real de cada herramienta: decide qué entra al CV y qué se puede
 
 | Campo | Valores |
 |---|---|
-| `idioma` | Código del CV: `es`, `en`, `pt`… Si difiere del `idioma:` del perfil, las habilidades que no coinciden salen como aviso y no como error, porque pueden ser traducciones |
+| `idioma` | Código del CV: `es`, `en`, `pt`… (`es-PE` cuenta como `es`). Si difiere del `idioma:` del perfil, las habilidades que no coinciden salen como aviso y no como error, porque pueden ser traducciones |
 | `plantilla` | Uno de los 12 de [formatos.md](formatos.md) |
 | `plantilla_portal` | Opcional. El formato de la versión para portales; por defecto `moderno` |
 | `color` | Opcional, `#RRGGBB`. Que se lea bien sobre blanco |
 | `papel` | `A4` (por defecto) o `carta` |
 | `paginas_max` | 1 por defecto |
 | `puesto_objetivo` | Opcional; solo se usa en el nombre del archivo |
-| `datos.extra` | Lista de textos para la línea de contacto: colegiatura, licencia de conducir, disponibilidad |
+| `datos.extra` | Lista de textos para la línea de contacto: colegiatura, licencia de conducir, disponibilidad. Sus cifras, y las del `titular`, deben estar en algún hecho del perfil |
 | `datos.foto` | Opcional: `"foto.jpg"`, o `{"archivo": "foto.jpg", "centro": [0.5, 0.38], "zoom": 1.2}` si hay que ayudar al recorte. Ruta relativa a `cv.json` |
 | `cifras` | Opcional, máximo 4. Solo se ven en `marketing`; los demás formatos las ignoran, así que deben estar también en un punto |
 | `cierre` | Opcional, última línea. En Alemania, lugar y fecha |

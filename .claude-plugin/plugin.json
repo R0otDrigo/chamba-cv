@@ -1,6 +1,6 @@
 {
   "name": "chamba-cv",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Pega la oferta y sale tu CV: 12 formatos, foto, palabras clave, carta y guía de entrevista, en PDF y Word.",
   "author": {
     "name": "Rodrigo Estefanero Palma",

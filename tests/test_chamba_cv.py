@@ -103,6 +103,31 @@ class Evidencia(unittest.TestCase):
         self.assertEqual(verificar.numeros("4,5 y 4.50"), {"4.5"})
         self.assertEqual(verificar.numeros("SAP2000, S10"), set())
 
+    def test_numeros_en_letras(self):
+        for x, n in (("cuarenta", "40"), ("treinta y cinco", "35"), ("dieciséis", "16"), ("doscientas", "200"), ("ciento veinte", "120"),
+                     ("dos mil quinientos", "2500"), ("24 mil", "24000"), ("1,5 mil", "1500"), ("mil", "1000"),
+                     ("forty-two", "42"), ("three hundred and five", "305"), ("two thousand", "2000")):
+            self.assertEqual(verificar.numeros(x), {n}, x)
+        self.assertEqual(verificar.numeros("entre dos y tres"), {"2", "3"})
+        self.assertEqual(verificar.numeros("una tienda y un almacén", ["es"]), set())
+        self.assertEqual(verificar.numeros("reviewed once a week", ["en"]), set(), "«once» en inglés no es 11")
+        self.assertTrue(self.errores(punto="Lideré a cuarenta compañeros."))
+
+    def test_cifras_de_dos_hechos_no_se_pegan(self):
+        hechos = {**HECHOS, "c": "Trabajé en el turno 3", "d": "200 cajas por día"}
+        self.assertEqual(verificar.revisar_evidencia(cv_minimo("Moví 200 cajas.", ("c", "d")), hechos, "es")[0], [])
+
+    def test_cifra_inventada_en_titular_o_extra(self):
+        for datos in ({"titular": "Almacenero con 15 años de experiencia"}, {"extra": ["Colegiatura 98765"]}):
+            cv = cv_minimo()
+            cv["datos"].update(datos)
+            self.assertEqual(len(verificar.revisar_evidencia(cv, HECHOS, "es")[0]), 1, datos)
+
+    def test_idioma_con_region(self):
+        for idioma in ("es-PE", "ES", None):
+            cv = {**cv_minimo(valores=("SAP",)), "idioma": idioma}
+            self.assertEqual(len(verificar.revisar_evidencia(cv, HECHOS, "es")[0]), 1, idioma)
+
 
 class Redaccion(unittest.TestCase):
     def test_pendientes(self):
@@ -115,6 +140,12 @@ class Redaccion(unittest.TestCase):
         avisos = " ".join(verificar.revisar_redaccion(cv_minimo(punto="Persona proactiva, soltera"))[1])
         self.assertIn("proactiva", avisos)
         self.assertIn("soltera", avisos)
+
+    def test_tabla_dinamica_no_es_cliche(self):
+        def gastadas(t):
+            return [a for a in verificar.revisar_redaccion(cv_minimo(punto=t))[1] if "gastada" in a]
+        self.assertEqual(gastadas("Armé una tabla dinámica en Excel."), [])
+        self.assertEqual(len(gastadas("Persona dinámica que arma una tabla dinámica.")), 1)
 
 
 class Oferta(unittest.TestCase):
@@ -170,6 +201,18 @@ class CartaYGuia(unittest.TestCase):
     def test_los_datos_de_la_empresa_llevan_fuente(self):
         self.assertTrue(verificar.revisar_guia({"empresa": [{"dato": "Tiene 40 tiendas"}]}, HECHOS))
         self.assertEqual(verificar.revisar_guia({"empresa": [{"dato": "Tiene 40 tiendas", "fuente": "https://example.com"}]}, HECHOS), [])
+
+
+    def test_evidencia_y_terminos_como_texto_suelto(self):
+        guia = {"preguntas": [{"pregunta": "¿?", "ideas": "x", "evidencia": "zzz"}]}
+        self.assertEqual(len(verificar.revisar_guia(guia, HECHOS)), 1)
+        self.assertEqual(verificar.revisar_guia({"preguntas": [{"pregunta": "¿?", "ideas": "x", "evidencia": "b"}]}, HECHOS), [])
+        self.assertEqual([n for n, _, _ in extras.claves_oferta({"requisitos": [{"texto": "x", "terminos": "Excel"}]})], ["Excel"])
+        with self.assertRaises(comun.ErrorCV):
+            list(extras.claves_oferta({"palabras_clave": [{}]}))
+
+    def test_fecha_en_ingles_sin_ambiguedad(self):
+        self.assertRegex(extras.partes_carta({**cv_minimo(), "idioma": "en"}, {})[0], r"^\d{1,2} [A-Z][a-z]+ \d{4}$")
 
 
 class Perfil(ConCarpeta):
@@ -267,6 +310,8 @@ class Archivos(ConCarpeta):
             for forma in foto.PROPORCION:
                 r = foto.recortar(Image.new("RGB", tam), forma, (0.98, 0.02), 2)
                 self.assertAlmostEqual(r.width / r.height, foto.PROPORCION[forma], delta=0.01)
+                r = foto.recortar(Image.new("RGB", tam, "white"), forma, (0.5, 0.4), 0.5)
+                self.assertEqual(r.getextrema(), ((255, 255),) * 3, "alejar no debe dejar bordes negros")
 
     def test_foto_mala(self):
         self.imagen(200, 150)
@@ -281,9 +326,20 @@ class Archivos(ConCarpeta):
         motor_word.generar_docx(cv, self.dir / "x.docx")
         self.assertEqual(verificar.revisar_pdf(cv, self.dir / "x.pdf"), [])
 
+    def test_simbolos_de_medida_en_todos_los_formatos(self):
+        for nombre in FORMATOS:
+            with self.subTest(nombre):
+                cv = cv_minimo(punto="Pinté 120 m² y vacié 30 m³", cargo="Maestro de obra, casa de 90 m²")
+                motor_pdf.generar_pdf(cv, self.dir / "x.pdf", ".", nombre)
+                self.assertEqual(verificar.revisar_pdf(cv, self.dir / "x.pdf"), [])
+
     def test_emoji_da_error_claro(self):
         with self.assertRaisesRegex(comun.ErrorCV, "1F680"):
             motor_pdf.generar_pdf(cv_minimo(punto="Lancé 🚀"), self.dir / "x.pdf")
+        with self.assertRaisesRegex(comun.ErrorCV, "carta"):
+            extras.carta_pdf(cv_minimo(), {"parrafos": [{"texto": "Hola 🚀"}]}, self.dir / "x.pdf")
+        with self.assertRaisesRegex(comun.ErrorCV, "guía"):
+            extras.guia_pdf(cv_minimo(), {"veredicto": "Postula 🚀"}, None, self.dir / "x.pdf")
 
     def test_formato_malo_no_revienta(self):
         for malo in ({}, {"datos": []}, {"datos": {"nombre": "A"}, "secciones": [3]}, {**cv_minimo(), "plantilla": "nada"},

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.10+ con reportlab, python-docx, pypdf, pillow y pypdfium2 para generar los archivos. Sin Python igual sirve para el análisis y la redacción. La investigación necesita acceso a la web.
 metadata:
   author: R0otDrigo
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # chamba-cv
