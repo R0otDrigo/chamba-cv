@@ -53,14 +53,17 @@ def familia(nombre):
     return _registradas[nombre]
 
 
-def revisar_glifos(cv, f):
-    rl = _rl()
-    mapas = [rl["pm"].getFont(familia(f["fuente"])[0]).face.charToGlyph]
-    faltan = sorted({c for x in textos(cv) for c in x if not c.isspace() and any(ord(c) not in m for m in mapas)})
+def revisar_glifos(grupos, de="del CV"):
+    """grupos: [(letra, textos)]. Los exponentes no cuentan: si la letra no los trae, los dibuja «exponentes»."""
+    rl, faltan = _rl(), set()
+    for letra, ts in grupos:
+        mapa = rl["pm"].getFont(letra).face.charToGlyph
+        faltan |= {c for x in ts for c in x if not c.isspace() and c not in EXPONENTES and ord(c) not in mapa}
+    faltan = sorted(faltan)
     if faltan:
-        raise ErrorCV("Estos caracteres no existen en la letra del CV y saldrían como cuadros: "
+        raise ErrorCV(f"Estos caracteres no existen en la letra {de} y saldrían como cuadros: "
                       + " ".join(f"{c} (U+{ord(c):04X})" for c in faltan)
-                      + "\nQuítalos o cámbialos (los emojis e iconos no van en un CV).")
+                      + "\nQuítalos o cámbialos (los emojis e iconos no van aquí).")
 
 
 # ------------------------------------------------------------ cajas
@@ -72,11 +75,24 @@ def unir(t):
     return re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", t)
 
 
+EXPONENTES = {"¹": "1", "²": "2", "³": "3"}
+
+
+def exponentes(t, estilo):
+    """«120 m²» con una letra que no trae el «²»: un 2 pequeño y elevado. Al copiar el texto sale «m2»."""
+    cortes = next((c for c in _registradas.values() if estilo.fontName in c), (estilo.fontName,))
+    mapas = [_rl()["pm"].getFont(x).face.charToGlyph for x in cortes]
+    for signo, n in EXPONENTES.items():
+        if signo in t and any(ord(signo) not in m for m in mapas):
+            t = t.replace(signo, f'<super rise="{estilo.fontSize * 0.36:.1f}" size="{estilo.fontSize * 0.62:.1f}">{n}</super>')
+    return t
+
+
 class Par:
     """Un párrafo."""
 
     def __init__(self, texto, estilo, vineta=None):
-        self.p = _rl()["Parrafo"](unir(texto), estilo, bulletText=vineta) if texto.strip() else None
+        self.p = _rl()["Parrafo"](exponentes(unir(texto), estilo), estilo, bulletText=vineta) if texto.strip() else None
 
     def alto(self, w):
         if not self.p:
@@ -670,7 +686,11 @@ def generar_pdf(cv, destino, base=".", plantilla=None, holgura=0.0):
     from reportlab.lib.pagesizes import A4, letter
     from reportlab.pdfgen import canvas
     f = ficha(cv, plantilla, holgura)
-    revisar_glifos(cv, f)
+    en_titulos = [cv["datos"]["nombre"], (cv.get("resumen") or {}).get("titulo") or "", *(s["titulo"] for s in cv["secciones"]),
+                  *(c["numero"] for c in cv.get("cifras", []) if f.get("cifras"))]
+    en_negrita = [it.get(k) or "" for s in cv["secciones"] for it in s["items"] for k in ("cargo", "etiqueta")]
+    normal, negrita, _ = familia(f["fuente"])
+    revisar_glifos([(normal, textos(cv)), (negrita, en_negrita), (familia(f["titulo"])[1], en_titulos)])
     a = Armador(cv, f, base)
     W, H = A4 if cv.get("papel", "A4") == "A4" else letter
     izq, arr, der, aba = f["margen"]

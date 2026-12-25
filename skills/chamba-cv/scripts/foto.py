@@ -82,11 +82,10 @@ def recortar(img, forma, centro=None, zoom=1.0, alto_px=720):
     if cara:
         cx, cy, ch = cara
         ocupa, altura = CARA[forma]
-        ah = ch * h / ocupa / zoom
-        ah = min(ah, h, w / prop)
+        ah = min(ch * h / ocupa / zoom, h, w / prop)
         cx, arriba = cx * w, cy * h - ah * altura
     else:
-        ah = min(h, w / prop) / zoom
+        ah = min(h, w / prop) / max(zoom, 1)  # alejar más que la foto entera dejaría bordes negros
         fx, fy = centro or (0.5, 0.4)
         cx, arriba = fx * w, fy * h - ah * (0.45 if centro else 0.4)
     aw = ah * prop
@@ -155,6 +154,8 @@ def main():
     a.add_argument("--zoom", type=float, default=1.0)
     o = a.parse_args()
     try:
+        if not 0.5 <= o.zoom <= 4:
+            raise ErrorCV("--zoom: un número entre 0.5 y 4")
         img = abrir(o.foto)
         centro = None
         if o.centro:

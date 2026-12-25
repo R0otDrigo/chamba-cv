@@ -2,11 +2,12 @@
 from datetime import date
 from xml.sax.saxutils import escape
 
-from comun import ErrorCV, contiene, texto_cv
-from motor_pdf import Armador, Esp, Fila, Franja, Par, Pila, Punto, Regla, familia, fluir, mezclar
+from comun import ErrorCV, como_lista, contiene, idioma_base, texto_cv
+from motor_pdf import Armador, Esp, Fila, Franja, Par, Pila, Punto, Regla, familia, fluir, mezclar, revisar_glifos
 from plantillas import ficha
 
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+MONTHS = "January February March April May June July August September October November December".split()
 
 
 def ficha_carta(cv, plantilla=None):
@@ -36,10 +37,13 @@ def validar_carta(c):
 
 def partes_carta(cv, c):
     hoy = date.today()
-    es = (cv.get("idioma") or "es").startswith("es")
+    idioma = idioma_base(cv)
+    es = idioma == "es"
+    # En inglés el mes va en letras: 03/04 es marzo o abril según el país.
+    dia = f"{hoy.day} de {MESES[hoy.month - 1]} de {hoy.year}" if es else \
+        f"{hoy.day} {MONTHS[hoy.month - 1]} {hoy.year}" if idioma == "en" else hoy.strftime("%d/%m/%Y")
     lugar = (cv["datos"].get("ubicacion") or "").split(",")[0]
-    fecha = c.get("lugar_fecha") or ", ".join(x for x in (lugar, f"{hoy.day} de {MESES[hoy.month - 1]} de {hoy.year}" if es
-                                                          else hoy.strftime("%d/%m/%Y")) if x)
+    fecha = c.get("lugar_fecha") or ", ".join(x for x in (lugar, dia) if x)
     return fecha, c.get("destinatario") or [], c.get("asunto"), c.get("saludo") or "", c.get("despedida") or ("Saludos," if es else "Kind regards,")
 
 
@@ -52,6 +56,8 @@ def carta_pdf(cv, c, destino, plantilla=None):
     izq, arr, der, aba = f["margen"]
     w = W - izq - der
     fecha, dest, asunto, saludo, despedida = partes_carta(cv, c)
+    normal, negrita, _ = familia(f["fuente"])
+    revisar_glifos([(normal, [fecha, *dest, saludo, despedida, *(p["texto"] for p in c["parrafos"])]), (negrita, [asunto or ""])], "de la carta")
     est = a.ps()
     cajas = [a.cabecera(w), Regla(a.color, 1, 9, 24), Par(escape(fecha), a.ps(textColor=a.gris)), Esp(16)]
     cajas += [Par(escape(x), est) for x in dest]
@@ -135,10 +141,22 @@ def validar_guia(g):
 def claves_oferta(oferta):
     """Todas las palabras clave: (nombre, términos, la cumple)."""
     for r in oferta.get("requisitos", []):
-        if r.get("terminos"):
-            yield r["terminos"][0], r["terminos"], r.get("estado") in ("cumple", "parcial")
-    for k in oferta.get("palabras_clave", []):
-        yield k["termino"], [k["termino"], *k.get("variantes", [])], bool(k.get("evidencia"))
+        terminos = como_lista(r.get("terminos"))
+        if terminos:
+            yield terminos[0], terminos, r.get("estado") in ("cumple", "parcial")
+    for i, k in enumerate(oferta.get("palabras_clave", [])):
+        if not isinstance(k, dict) or not k.get("termino"):
+            raise ErrorCV(f"oferta.json: palabras_clave[{i}] necesita «termino»")
+        yield k["termino"], [k["termino"], *como_lista(k.get("variantes"))], bool(k.get("evidencia"))
+
+
+def todos_los_textos(x):
+    """Cada texto que hay dentro de un JSON."""
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, (list, dict)):
+        for v in (x.values() if isinstance(x, dict) else x):
+            yield from todos_los_textos(v)
 
 
 def guia_pdf(cv, g, oferta, destino, idioma="es"):
@@ -147,8 +165,10 @@ def guia_pdf(cv, g, oferta, destino, idioma="es"):
     et = T.get(idioma[:2], T["es"])
     f = ficha(cv, "moderno")
     f.update(tam=10, alto=14, color=ficha(cv)["color"])
-    a = Armador({**cv, "datos": {**cv["datos"], "foto": None}}, f, ".")
+    de_oferta = [oferta.get("puesto") or "", oferta.get("empresa") or "", *(n for n, _, _ in claves_oferta(oferta))] if oferta else []
     n, b, _ = familia(f["fuente"])
+    revisar_glifos([(x, [*todos_los_textos(g), *de_oferta]) for x in (n, b)], "de la guía")
+    a = Armador({**cv, "datos": {**cv["datos"], "foto": None}}, f, ".")
     W, H = A4
     izq, arr, w = 54, 50, A4[0] - 108
     est = a.ps()
