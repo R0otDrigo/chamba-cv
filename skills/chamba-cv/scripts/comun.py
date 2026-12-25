@@ -57,6 +57,8 @@ def validar_estructura(cv):
         p.append(f"{donde}: debe ser una lista [...]")
         return []
 
+    texto(cv, "idioma", "cv", False)
+    texto(cv, "puesto_objetivo", "cv", False)
     datos = cv.get("datos")
     if objeto(datos, "datos"):
         texto(datos, "nombre", "datos")
@@ -186,6 +188,16 @@ def leer_perfil(ruta):
     no = {k: v for k, v in todos.items() if k.lower().startswith("no-")}
     return SimpleNamespace(hechos={k: v for k, v in todos.items() if k not in no}, no_tiene=no, datos=datos,
                            idioma=datos.get("idioma", "es").lower()[:2], repetidos=repetidos)
+
+
+def idioma_base(cv):
+    """«es-PE» y «ES» son español igual que «es»."""
+    return (cv.get("idioma") or "es").lower()[:2]
+
+
+def como_lista(v):
+    """Acepta un texto suelto donde se espera una lista de textos."""
+    return [v] if isinstance(v, str) else (v or [])
 
 
 def fechas(item):

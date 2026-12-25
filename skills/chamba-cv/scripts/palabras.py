@@ -12,7 +12,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import ErrorCV, consola_utf8, contiene, leer_json, leer_perfil, normalizar  # noqa: E402
+from comun import ErrorCV, como_lista, consola_utf8, contiene, leer_json, leer_perfil, normalizar  # noqa: E402
 
 VACIAS = set("""a al algo ante antes años año aqui asi aunque bajo bien buen buena buscamos busca cada con como contar contamos crecer cual cuando
 cumplir de del desde donde dos el ella ellos en enviar entre equipo es esa ese eso esta estar este esto etc experiencia experto funciones fue gran
@@ -73,8 +73,8 @@ def main():
         ya = ""
         if o.oferta:
             of = leer_json(o.oferta)
-            ya = "\n".join([x for r in of.get("requisitos", []) for x in [r.get("texto", ""), *(r.get("terminos") or [])]]
-                           + [x for k in of.get("palabras_clave", []) for x in [k["termino"], *k.get("variantes", [])]] + [of.get("puesto", "")])
+            ya = "\n".join([x for r in of.get("requisitos", []) for x in [r.get("texto", ""), *como_lista(r.get("terminos"))]]
+                           + [x for k in of.get("palabras_clave", []) for x in [k.get("termino") or "", *como_lista(k.get("variantes"))]] + [of.get("puesto", "")])
         pf = "\n".join(leer_perfil(o.perfil).hechos.values()) if o.perfil else ""
     except ErrorCV as e:
         print(f"ERROR: {e}", file=sys.stderr)

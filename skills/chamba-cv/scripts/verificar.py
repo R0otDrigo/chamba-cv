@@ -12,15 +12,62 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import (ErrorCV, afirmaciones, cargar_cv, consola_utf8, contiene, leer_json, leer_perfil,  # noqa: E402
-                   nombre_archivo, normalizar, texto_cv, zonas)
+from comun import (ErrorCV, afirmaciones, cargar_cv, como_lista, consola_utf8, contiene, idioma_base,  # noqa: E402
+                   leer_json, leer_perfil, nombre_archivo, normalizar, texto_cv, zonas)
+from extras import validar_carta, validar_guia  # noqa: E402
 
-NUMEROS = {
-    "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9, "diez": 10,
-    "once": 11, "doce": 12, "quince": 15, "veinte": 20, "treinta": 30, "cincuenta": 50, "cien": 100, "mil": 1000,
-    "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
-    "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30, "fifty": 50, "hundred": 100,
-}
+
+def _tabla(desde, palabras, paso=1):
+    return {p: desde + i * paso for i, p in enumerate(palabras.split())}
+
+
+# Números en letras, por idioma: «once» es 11 en español y «una vez» en inglés.
+UNIDADES = {"es": {"un": 1, "uno": 1, "una": 1, **_tabla(2, "dos tres cuatro cinco seis siete ocho nueve")},
+            "en": _tabla(1, "one two three four five six seven eight nine")}
+HASTA_29 = {"es": {**_tabla(10, "diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte veintiuno "
+                                "veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve"),
+                   "veintiun": 21, "veintiuna": 21},
+            "en": _tabla(10, "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen")}
+DECENAS = {"es": _tabla(30, "treinta cuarenta cincuenta sesenta setenta ochenta noventa", 10),
+           "en": _tabla(20, "twenty thirty forty fifty sixty seventy eighty ninety", 10)}
+CIENTOS = {"es": {"cien": 100, "ciento": 100,
+                  **_tabla(200, "doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos", 100),
+                  **_tabla(200, "doscientas trescientas cuatrocientas quinientas seiscientas setecientas ochocientas novecientas", 100)},
+           "en": {}}
+
+
+def _patron(idioma):
+    """Solo une lo que de verdad es un número: «treinta y cinco» sí; «dos y tres» son dos números."""
+    u, v, d, c = ("|".join(t[idioma]) for t in (UNIDADES, HASTA_29, DECENAS, CIENTOS))
+    if idioma == "es":
+        chico = rf"(?:(?:{d})(?: y (?:{u}))?|{v}|{u})"
+        medio, mil = rf"(?:(?:{c})(?: {chico})?|{chico})", "mil"
+    else:
+        chico = rf"(?:(?:{d})(?:[ -](?:{u}))?|{v}|{u})"
+        medio, mil = rf"(?:(?:(?:{u}) )?hundred(?: (?:and )?{chico})?|{chico})", "thousand"
+    return re.compile(rf"\b(?:(?:{medio} )?{mil}(?: {medio})?|{medio})\b")
+
+
+EN_LETRAS = {i: (_patron(i), {**UNIDADES[i], **HASTA_29[i], **DECENAS[i], **CIENTOS[i]}) for i in ("es", "en")}
+
+
+def numeros_en_letras(t, idioma):
+    """Recibe el texto ya normalizado. El uno suelto no cuenta: casi siempre es un artículo."""
+    patron, valor = EN_LETRAS[idioma]
+    halladas = set()
+    for m in patron.finditer(t):
+        total = parte = 0
+        for p in re.findall(r"[a-z]+", m[0]):
+            if p in ("mil", "thousand"):
+                total, parte = total + (parte or 1) * 1000, 0
+            elif p == "hundred":
+                parte = (parte or 1) * 100
+            else:
+                parte += valor.get(p, 0)  # «y» y «and» no suman
+        if total + parte > 1:
+            halladas.add(str(total + parte))
+    return halladas
+
 
 CLICHES = [
     "proactivo", "proactiva", "orientado a resultados", "orientada a resultados", "trabajo bajo presion",
@@ -38,38 +85,53 @@ SENSIBLES = [r"\bdni\b", r"\bcurp\b", r"\brut\b", r"\bpasaporte\b", r"\bpassport
 PENDIENTE = re.compile(r"\[[^\]]*(?i:completar|pendiente|por definir|tu |your |placeholder)[^\]]*\]|\b(?i:xxx+)\b|(?i:lorem ipsum)|\bTODO:")
 
 
-def numeros(texto, en_letras=True):
-    """Cifras de un texto como cadenas comparables: «1,200» y «1.200» → «1200»; «tres» → «3»."""
+def numeros(texto, idiomas=("es", "en")):
+    """Cifras de un texto como cadenas comparables: «1,200», «1.200» y «mil doscientos» → «1200»; «24 mil» → «24000».
+
+    «idiomas» dice en qué idiomas buscar números escritos con letras; vacío, solo cuentan los dígitos.
+    """
     t = normalizar(texto)
     t = re.sub(r"(?<![\d.,])\d{1,3}(?:[.,\s]\d{3})+(?![\d])", lambda m: re.sub(r"\D", "", m[0]), t)
     t = re.sub(r"(?<=\d),(?=\d)", ".", t)
+    t = re.sub(r"(?<![a-z0-9.])(\d+(?:\.\d+)?) (?:mil|thousand)\b", lambda m: f"{float(m[1]) * 1000:.0f}", t)
     # Una cifra pegada a letras es parte de un nombre (S3, Office365, H2O), no una cantidad.
     halladas = {x.rstrip("0").rstrip(".") if "." in x else x for x in re.findall(r"(?<![a-z0-9.])\d+(?:\.\d+)?", t)}
-    if en_letras:
-        halladas |= {str(NUMEROS[p]) for p in re.findall(r"[a-z]+", t) if p in NUMEROS}
+    for i in idiomas:
+        if i in EN_LETRAS:
+            halladas |= numeros_en_letras(t, i)
     return halladas
+
+
+def numeros_de(textos):
+    """Las cifras de varios hechos, cada uno por su lado: el 3 final de uno y el 200 inicial de otro no son 3200."""
+    return set().union(*(numeros(x) for x in textos))
 
 
 def revisar_evidencia(cv, hechos, idioma_perfil):
     errores, avisos = [], []
+    idioma = idioma_base(cv)
     for donde, texto, ids in afirmaciones(cv):
-        if donde.startswith("Cifra") and ids and not numeros(texto):
+        ids = como_lista(ids)
+        if donde.startswith("Cifra") and ids and not numeros(texto, [idioma]):
             errores.append(f"{donde}: una cifra destacada necesita un número")
         if not ids:
             errores.append(f"{donde}: no cita ningún hecho del perfil")
             continue
-        if isinstance(ids, str):
-            ids = [ids]
         falsos = [i for i in ids if i not in hechos]
         if falsos:
             errores.append(f"{donde}: cita hechos que no existen en el perfil o que no sirven de respaldo: {', '.join(map(str, falsos))}")
             continue
-        respaldo = " \n ".join(hechos[i] for i in ids)
-        sueltos = numeros(texto) - numeros(respaldo)
+        sueltos = numeros(texto, [idioma]) - numeros_de(hechos[i] for i in ids)
         if sueltos:
             errores.append(f"{donde}: la cifra {', '.join(sorted(sueltos))} no está en los hechos citados ({', '.join(ids)})")
+    # El titular y los datos extra no citan hechos, pero sus cifras también tienen que salir del perfil.
+    conocidos = numeros_de(hechos.values())
+    for donde, texto in [("Titular", cv["datos"].get("titular") or ""), *(("Dato extra", x) for x in cv["datos"].get("extra", []))]:
+        sueltos = numeros(texto, [idioma]) - conocidos
+        if sueltos:
+            errores.append(f"{donde} «{texto[:50]}»: la cifra {', '.join(sorted(sueltos))} no está en ningún hecho del perfil")
     todo = "\n".join(hechos.values())
-    mismo = cv.get("idioma", "es") == idioma_perfil
+    mismo = idioma == idioma_perfil
     for s in cv["secciones"]:
         for it in s["items"]:
             if s["tipo"] == "grupos" or it.get("tecnologias"):
@@ -85,8 +147,7 @@ def revisar_evidencia(cv, hechos, idioma_perfil):
                     if parte.strip() and not contiene(parte.strip(), todo):
                         avisos.append(f"{quien}: «{parte.strip()}» no aparece tal cual en el perfil")
                 if mismo:
-                    ids = it.get("evidencia") or []
-                    respaldo = normalizar(" ".join(hechos.get(i, "") for i in ([ids] if isinstance(ids, str) else ids)))
+                    respaldo = normalizar(" ".join(hechos.get(i, "") for i in como_lista(it.get("evidencia"))))
                     # Compara raíces: «enfermera» y «enfermería» coinciden; «jefe» y «practicante» no.
                     raras = [p for p in re.findall(r"[a-z]{4,}", normalizar(it["cargo"]))
                              if not re.search(rf"\b{p[:6]}", respaldo)]
@@ -110,8 +171,9 @@ def revisar_redaccion(cv):
     if not d.get("telefono"):
         avisos.append("No hay teléfono de contacto")
     norm = normalizar(completo)
+    sin_excel = re.sub(r"\btablas? dinamicas?\b", "", norm)  # la de Excel no es una frase gastada
     for c in CLICHES:
-        if contiene(c, norm):
+        if contiene(c, sin_excel):
             avisos.append(f"Frase gastada: «{c}». Cámbiala por un hecho que lo demuestre")
     for pat in SENSIBLES:
         m = re.search(pat, norm)
@@ -145,9 +207,6 @@ def revisar_oferta(cv, oferta, hechos, texto_oferta=None):
     reqs = oferta.get("requisitos")
     if not isinstance(reqs, list) or not reqs:
         raise ErrorCV("oferta.json necesita una lista «requisitos» con al menos uno")
-
-    def como_lista(v):
-        return [v] if isinstance(v, str) else (v or [])
 
     def donde(terminos):
         return [z for z, tx in zs.items() if any(contiene(x, tx) for x in terminos)]
@@ -209,14 +268,13 @@ def revisar_carta(carta, hechos):
     errores, avisos = [], []
     total = 0
     for n, p in enumerate(carta.get("parrafos", []), 1):
-        ids = p.get("evidencia") or []
-        ids = [ids] if isinstance(ids, str) else ids
+        ids = como_lista(p.get("evidencia"))
         falsos = [i for i in ids if i not in hechos]
         total += len(p["texto"].split())
         if falsos:
             errores.append(f"Carta, párrafo {n}: cita hechos que no existen: {', '.join(falsos)}")
         # En una carta «esas dos cosas» es una forma de hablar: aquí solo cuentan los números en cifras.
-        sueltas = numeros(p["texto"], en_letras=False) - numeros(" \n ".join(hechos[i] for i in ids if i in hechos))
+        sueltas = numeros(p["texto"], ()) - numeros_de(hechos[i] for i in ids if i in hechos)
         if sueltas and not p.get("fuente"):
             errores.append(f"Carta, párrafo {n}: la cifra {', '.join(sorted(sueltas))} no tiene hecho ni fuente que la respalde")
         for m in PENDIENTE.finditer(p["texto"]):
@@ -232,7 +290,7 @@ def revisar_guia(guia, hechos):
         if not str(x.get("fuente", "")).startswith(("http://", "https://")):
             errores.append(f"Guía, dato {i} de la empresa: falta el enlace de donde salió («{x.get('dato', '')[:50]}»)")
     for x in guia.get("preguntas", []):
-        for i in x.get("evidencia", []):
+        for i in como_lista(x.get("evidencia")):
             if i not in hechos:
                 errores.append(f"Guía: la respuesta a «{x['pregunta'][:40]}» cita un hecho que no existe: {i}")
     return errores
@@ -309,11 +367,15 @@ def main():
             errores += e
             avisos += w
         if (base / "carta.json").is_file():
-            e, w = revisar_carta(leer_json(base / "carta.json"), hechos)
+            carta = leer_json(base / "carta.json")
+            validar_carta(carta)
+            e, w = revisar_carta(carta, hechos)
             errores += e
             avisos += w
         if (base / "guia.json").is_file():
-            errores += revisar_guia(leer_json(base / "guia.json"), hechos)
+            guia = leer_json(base / "guia.json")
+            validar_guia(guia)
+            errores += revisar_guia(guia, hechos)
         if o.carpeta:
             nombre = nombre_archivo(cv)
             pdfs = [p for p in (Path(o.carpeta) / f"{nombre}.pdf", Path(o.carpeta) / f"{nombre}_portal.pdf") if p.is_file()]
